@@ -13,5 +13,27 @@
   </head>
   <body>
     <h1>Димон задрово!</h1>
+
+    <button>Отдай мне всё!</button>
+
+    <pre>Пусто</pre>
+
+    <script>
+      const API = import.meta.env.PUBLIC_API_URL;
+
+      const preEl = document.querySelector("pre");
+
+      document.querySelector("button")?.addEventListener("click", async () => {
+        preEl!.textContent = "Загрузка...";
+        const data = await getData();
+
+        preEl!.textContent = JSON.stringify(data, null, 2);
+      });
+
+      async function getData() {
+        const resp = await fetch(API + "/api/users").then((res) => res.json());
+        return resp;
+      }
+    </script>
   </body>
 </html>
